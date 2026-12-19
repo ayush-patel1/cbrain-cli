@@ -674,6 +674,7 @@ def dynamic_table_print(
                 # Preserve explicit newlines by wrapping each paragraph separately.
                 paragraphs = str(raw_value).splitlines() or [""]
                 lines: list[str] = []
+                indent = "  " if indent_wrapped and width > 2 else ""
                 for para in paragraphs:
                     if para == "":
                         if preserve_blank_lines:
@@ -683,6 +684,8 @@ def dynamic_table_print(
                         textwrap.wrap(
                             para,
                             width=width,
+                            initial_indent=indent if lines else "",
+                            subsequent_indent=indent,
                             replace_whitespace=False,
                             drop_whitespace=False,
                             break_long_words=True,
@@ -707,11 +710,6 @@ def dynamic_table_print(
             ):
                 text = cell_lines[line_idx] if line_idx < len(cell_lines) else ""
                 truncated_here = False
-
-                # Indent continuation lines for wrapped columns.
-                if line_idx > 0 and indent_wrapped and col in wrap_columns:
-                    indent = "  " if width > 2 else ""
-                    text = indent + text
 
                 # If this is the last visible line and there are more lines, append ellipsis
                 if (

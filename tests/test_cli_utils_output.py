@@ -57,6 +57,16 @@ def test_dynamic_table_print_with_rows(capsys):
     assert "short" in out
 
 
+def test_wrapped_table_preserves_continuation_text(capsys):
+    dynamic_table_print(
+        [{"name": "abcdefghijklmnopqr"}],
+        ["name"],
+        wrap_columns=["name"],
+        max_total_width=6,
+    )
+    assert capsys.readouterr().out.splitlines()[2:] == ["abcdef", "  ghij", "  klmn", "  opqr"]
+
+
 def test_dynamic_table_print_header_mismatch_raises():
     with pytest.raises(ValueError):
         dynamic_table_print([{"id": 1}], ["id"], ["ID", "Extra"])
